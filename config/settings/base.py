@@ -167,7 +167,6 @@ MIDTRANS_CONFIG = {
 }
 
 # Payment Business Rules
-REGISTRATION_FEE = config('REGISTRATION_FEE', default=500000, cast=Decimal)
 # PAYMENT_EXPIRY_HOURS = config('PAYMENT_EXPIRY_HOURS', default=24, cast=int)
 PAYMENT_MERCHANT_NAME = config('PAYMENT_MERCHANT_NAME', default='Yayasan Pendidikan')
 
@@ -268,12 +267,13 @@ REGISTRATION_FEE = 50000  # Rp 50.000
 # CONTACT INFORMATION
 # ============================================
 
+# Nomor kontak diisi lewat environment variable; default di bawah placeholder.
 CONTACT_INFO = {
-    'whatsapp': '6281292127621',  # Format: 62xxx (tanpa +)
+    'whatsapp': config('CONTACT_WHATSAPP', default='6280000000000'),  # Format: 62xxx (tanpa +)
     'whatsapp_text': 'Halo Admin PPDB PKBM, saya ingin bertanya tentang pendaftaran.',
     'email': 'ppdb@pkbm.ac.id',
-    'phone': '0812-9212-7621',
-    'phone_raw': '+6281292127621',
+    'phone': config('CONTACT_PHONE', default='0800-0000-0000'),
+    'phone_raw': config('CONTACT_PHONE_RAW', default='+6280000000000'),
     'address': 'Jl. Pendidikan No. 123, Jakarta',
     'office_hours': 'Senin - Jumat: 08.00 - 16.00 WIB | Sabtu: 08.00 - 12.00 WIB',
 }
