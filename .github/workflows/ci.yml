@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SECRET_KEY: ci-only-not-a-real-secret
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DB_ENGINE: django.db.backends.sqlite3
+      DB_NAME: ":memory:"
+      DB_USER: ci
+      DB_PASSWORD: ci
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      MIDTRANS_IS_PRODUCTION: "False"
+      MIDTRANS_SERVER_KEY: ci-dummy
+      MIDTRANS_CLIENT_KEY: ci-dummy
+      MIDTRANS_MERCHANT_ID: ci-dummy
+      MIDTRANS_WEBHOOK_SECRET: ci-dummy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install libmagic for python-magic
+        run: sudo apt-get update && sudo apt-get install -y libmagic1
+      - run: pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py test apps.registration.tests
